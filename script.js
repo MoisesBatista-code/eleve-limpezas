@@ -11,25 +11,37 @@ const listaProdutos = [
       "Mais concentração, limpeza e perfume para suas roupas! Disponível em dois aromas.",
   },
   {
+    id: 16,
+    nome: "Amaciante Concentrado 2L",
+    categoria: "Roupas",
+    preco: 12.0,
+    imagem:
+      '<img src="docs/AMACIANTE 2L.jpg" alt="Amaciante Concentrado Agreste Limp 2L">',
+    emDestaque: true,
+    descricao:
+      "Amaciante concentrado e cheiro em três aromas (Elegance, Sensação e Glamour)! Deixa suas roupas macias e perfumadas por muito mais tempo.",
+  },
+  {
     id: 2,
     nome: "Água Sanitária 4L",
     categoria: "Desinfecção",
     preco: 9.99,
     imagem:
       '<img src="docs/AGUA SANITARIA.jpg" alt="Água Sanitária Limpa Bom">',
-    emDestaque: true,
+    emDestaque: false,
     descricao:
       "Água sanitária é ideal para a limpeza e desinfecção de superfícies, ajudando a eliminar germes e bactérias. Também pode ser utilizada no clareamento de roupas brancas e remoção de manchas.",
   },
   {
-    id: 3,
-    nome: "Lava Louças 4L",
-    categoria: "Cozinha",
-    preco: 13.99,
-    imagem: '<img src="docs/LAVA LOUÇAS.png" alt="Lava Louças Limpa Bom 4L">',
+    id: 17,
+    nome: "Base Limpador Perfumado (Refil) 5L",
+    categoria: "Desinfetante",
+    preco: 8.0,
+    imagem:
+      '<img src="docs/BASE LIMPADOR PERFUMADO REFIL.jpg" alt="Base Limpador Perfumado Desinfetante Refil 5L">',
     emDestaque: true,
     descricao:
-      "Alto poder desengordurante e rendimento superior para o dia a dia da sua cozinha. Remove gorduras difíceis com facilidade, deixando louças, copos e panelas impecáveis. Disponível nas versões Limão, Neutro, Maçã e Coco.",
+      "Base limpador perfumado e desinfetante para 5L de produto pronto (Refil). Disponível nas fragrâncias Frutais, Herbais, Florais e Aromáticas.",
   },
   {
     id: 4,
@@ -42,26 +54,6 @@ const listaProdutos = [
       "Fórmula 2 em 1 com ação detergente e desinfetante em gel de alta aderência, que rende muito mais e evita desperdícios. Ideal para limpeza pesada, remoção de limo e desinfecção profunda de banheiros, pisos, azulejos e superfícies em geral.",
   },
   {
-    id: 5,
-    nome: "Copo para Café Descartável",
-    categoria: "Descartáveis",
-    preco: 4.0,
-    imagem: '<img src="docs/COPO CAFE.jpg" alt="Copo para Café Descartável">',
-    emDestaque: false,
-    descricao:
-      "Seu café mais prático e gostoso! Copos descartáveis resistentes e seguros, ideais para café e bebidas quentes com qualidade e praticidade no seu dia a dia.",
-  },
-  {
-    id: 7,
-    nome: "Papel Toalha Águia 1000 (Pacote Fechado)",
-    categoria: "Papel",
-    preco: 11.99,
-    imagem: '<img src="docs/PAPEL TOALHA.jpg" alt="Papel Toalha Águia 1000">',
-    emDestaque: false,
-    descricao:
-      "Toalhas de papel interfolhadas, 100% celulose virgem, formato 20x21. Duas dobras, folha simples, práticas e absorventes para cozinha, banheiro e uso comercial.",
-  },
-  {
     id: 8,
     nome: "Vassoura Premium San Marcus",
     categoria: "Utilidades",
@@ -71,29 +63,7 @@ const listaProdutos = [
     descricao:
       "Mais praticidade para o seu dia a dia! Cerdas resistentes, excelente durabilidade e varrição mais eficiente. Ideal para todos os tipos de pisos.",
   },
-  {
-    id: 9,
-    nome: "Papel Higiênico Familiar Soft 4 Rolos",
-    categoria: "Papel",
-    preco: 3.5,
-    imagem:
-      '<img src="docs/PAPEL HIGIENICO.jpg" alt="Papel Higiênico Familiar Soft">',
-    emDestaque: false,
-    descricao:
-      "Papel higiênico folha simples neutro, macio e resistente. Pacote com 4 rolos de 30m x 10cm cada.",
-  },
 
-  {
-    id: 11,
-    nome: "Sabonete Líquido Limpa Bom 4L",
-    categoria: "Limpeza",
-    preco: 24.99,
-    imagem:
-      '<img src="docs/SABAO LIQUIDO ERVA DOCE.jpg" alt="Sabão Líquido Perfumado Limpa Bom 4L Erva Doce">',
-    emDestaque: false,
-    descricao:
-      "Sabão líquido perfumado Limpa Bom de 4 litros, com limpeza e perfume por mais tempo. Ideal para o dia a dia da sua casa.",
-  },
   {
     id: 12,
     nome: "Odorizante de Ambientes Puro Ar",
@@ -122,41 +92,20 @@ const listaProdutos = [
     categoria: "Utilidades",
     preco: 8.0,
     imagem: '<img src="docs/PANO DO GRANDE.jpg" alt="Pano do Grande">',
-    emDestaque: false,
+    emDestaque: true,
     descricao:
       "Pano de limpeza xadrez com alta absorção, resistente, lavável e reutilizável. Ideal para limpeza pesada e geral. Diversos tamanhos (a partir de R$ 8,00).",
   },
+
   {
-    id: 15,
-    nome: "Copo Descartável 180ml",
-    categoria: "Descartáveis",
-    preco: 5.99,
-    imagem: '<img src="docs/COPO 180ML.jpg" alt="Copo Descartável 180ml">',
-    emDestaque: false,
+    id: 3,
+    nome: "Lava Louças 4L",
+    categoria: "Cozinha",
+    preco: 13.99,
+    imagem: '<img src="docs/LAVA LOUCAS.jpg" alt="Lava Louças Limpa Bom 4L">',
+    emDestaque: true,
     descricao:
-      "Copos descartáveis Copobras de 180ml. Ideal para festas, eventos, reuniões e muito mais.",
-  },
-  {
-    id: 16,
-    nome: "Amaciante Concentrado 2L",
-    categoria: "Roupas",
-    preco: 12.0,
-    imagem:
-      '<img src="docs/AMACIANTE 2L.jpg" alt="Amaciante Concentrado Agreste Limp 2L">',
-    emDestaque: false,
-    descricao:
-      "Amaciante concentrado e cheiro em três aromas (Elegance, Sensação e Glamour)! Deixa suas roupas macias e perfumadas por muito mais tempo.",
-  },
-  {
-    id: 17,
-    nome: "Base Limpador Perfumado (Refil) 5L",
-    categoria: "Desinfetante",
-    preco: 8.0,
-    imagem:
-      '<img src="docs/BASE LIMPADOR PERFUMADO REFIL.jpg" alt="Base Limpador Perfumado Desinfetante Refil 5L">',
-    emDestaque: false,
-    descricao:
-      "Base limpador perfumado e desinfetante para 5L de produto pronto (Refil). Disponível nas fragrâncias Frutais, Herbais, Florais e Aromáticas.",
+      "Alto poder desengordurante e rendimento superior para o dia a dia da sua cozinha. Remove gorduras difíceis com facilidade, deixando louças, copos e panelas impecáveis. Disponível nas versões Limão, Neutro, Maçã e Coco.",
   },
   {
     id: 18,
@@ -176,7 +125,7 @@ const listaProdutos = [
     preco: 14.0,
     imagem:
       '<img src="docs/MULTIUSO ANTI-ODOR 1L.jpg" alt="Multiuso Anti-Odor com Gatilho 1L Limão ou Laranja">',
-    emDestaque: false,
+    emDestaque: true,
     descricao:
       "Multiuso anti-odor com gatilho 1L Agreste Limp. Praticidade na limpeza do dia a dia, eliminando odores indesejados. Disponível nas fragrâncias Limão ou Laranja.",
   },
@@ -198,7 +147,7 @@ const listaProdutos = [
     preco: 12.0,
     imagem:
       '<img src="docs/PASTA BRILHO 500G.jpg" alt="Pasta Brilho Panelas 500g Agreste Limp">',
-    emDestaque: false,
+    emDestaque: true,
     descricao:
       "Pasta brilho para panelas 500g Agreste Limp. Remove manchas e gorduras difíceis, devolvendo o brilho intenso para panelas, alumínio, inox e utensílios de cozinha.",
   },
