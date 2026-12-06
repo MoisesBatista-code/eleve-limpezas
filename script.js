@@ -1,4 +1,3 @@
-// --- BASE DE DADOS DOS PRODUTOS ---
 const listaProdutos = [
   {
     id: 1,
@@ -36,7 +35,7 @@ const listaProdutos = [
     id: 17,
     nome: "Base Limpador Perfumado (Refil) 5L",
     categoria: "Desinfetante",
-    preco: 8.0,
+    preco: 9.99,
     imagem:
       '<img src="docs/BASE LIMPADOR PERFUMADO REFIL.jpg" alt="Base Limpador Perfumado Desinfetante Refil 5L">',
     emDestaque: true,
@@ -62,29 +61,6 @@ const listaProdutos = [
     emDestaque: false,
     descricao:
       "Mais praticidade para o seu dia a dia! Cerdas resistentes, excelente durabilidade e varrição mais eficiente. Ideal para todos os tipos de pisos.",
-  },
-
-  {
-    id: 12,
-    nome: "Odorizante de Ambientes Puro Ar",
-    categoria: "Aromatizadores",
-    preco: 11.99,
-    imagem:
-      '<img src="docs/PURO AR.jpg" alt="Odorizante de Ambientes Puro Ar">',
-    emDestaque: false,
-    descricao:
-      "Seu ambiente mais perfumado todos os dias! Room spray que perfuma o ambiente e traz sensação de frescor e bem-estar. Vários aromas: Brisa do Mar, Pétalas de Rosas e Lavanda.",
-  },
-  {
-    id: 13,
-    nome: "Desinfetante Limpa Bom 4L",
-    categoria: "Desinfetante",
-    preco: 13.99,
-    imagem:
-      '<img src="docs/LIMPADOR PERFUMADO.jpg" alt="Desinfetante Limpa Bom 4L">',
-    emDestaque: false,
-    descricao:
-      "Mais limpeza e mais perfume para a sua casa! Limpa e perfuma por mais tempo, pronto para uso, ideal para toda a casa. Fragrâncias: Limão, Lavanda e Floral.",
   },
   {
     id: 14,
@@ -162,11 +138,69 @@ const listaProdutos = [
     descricao:
       "Sabão geleia 1kg Agreste Limp com poderosa ação de limpeza. Ideal para porcelanato, cerâmica, azulejo, mármores e granito.",
   },
+  {
+    id: 23,
+    nome: "Desinfetante 5L",
+    categoria: "Desinfetante",
+    preco: 14.99,
+    imagem:
+      '<img src="docs/DESINFETANTE 5L.jpg" alt="Desinfetante 5L Agreste Limp">',
+    emDestaque: false,
+    descricao:
+      "Desinfetante perfumado de 5 litros com alto rendimento e limpeza profunda para todos os ambientes da sua casa ou empresa. Disponível em diversos aromas que deixam o espaço cheiroso por muito mais tempo.",
+  },
+  {
+    id: 24,
+    nome: "Lava roupas 3L",
+    categoria: "Roupas",
+    preco: 19.99,
+    imagem:
+      '<img src="docs/LAVA ROUPAS 3L.jpg" alt="Lava roupas 3L Agreste Limp Poder das Rosas">',
+    emDestaque: false,
+    descricao:
+      "O poder das Rosas! Lava roupas líquido 3L Agreste Limp que deixa suas roupas limpas, macias e muito mais perfumadas.",
+  },
+  {
+    id: 7,
+    nome: "Papel Toalha Águia 1000 (Pacote Fechado)",
+    categoria: "Papel",
+    preco: 11.99,
+    imagem: '<img src="docs/PAPEL TOALHA.jpg" alt="Papel Toalha Águia 1000">',
+    emDestaque: false,
+    descricao:
+      "Toalhas de papel interfolhadas, 100% celulose virgem, formato 20x21. Duas dobras, folha simples, práticas e absorventes para cozinha, banheiro e uso comercial.",
+  },
 ];
+
+// --- ABAS DA VITRINE ---
+// Para criar uma nova aba, basta adicionar um objeto com id, titulo e filtro.
+const ehRefilEconomico = (p) => /\b[45]\s?L\b/i.test(p.nome);
+const ehUtilidade = (p) => /vassoura|pano|papel toalha/i.test(p.nome);
+
+const abasProdutos = [
+  {
+    id: "refils",
+    titulo: "Refils Econômicos",
+    filtro: ehRefilEconomico,
+  },
+  {
+    id: "exclusivos",
+    titulo: "Exclusivos",
+    filtro: (p) => !ehRefilEconomico(p) && !ehUtilidade(p),
+  },
+  {
+    id: "outros",
+    titulo: "Outros Produtos",
+    filtro: ehUtilidade,
+  },
+];
+
+let abaAtiva = abasProdutos[0].id;
 
 let carrinho = JSON.parse(localStorage.getItem("eleve_carrinho")) || [];
 
 document.addEventListener("DOMContentLoaded", () => {
+  renderizarAbas();
   renderizarProdutos();
   configurarBusca();
   configurarHeroInterativa();
@@ -333,6 +367,37 @@ function limparBusca() {
   renderizarProdutos("");
 }
 
+// RENDERIZAÇÃO DAS ABAS DA VITRINE
+function renderizarAbas() {
+  const container = document.getElementById("abas-produtos");
+  if (!container) return;
+
+  container.innerHTML = abasProdutos
+    .map((aba) => {
+      const total = listaProdutos.filter(aba.filtro).length;
+      const ativa = aba.id === abaAtiva;
+      return `
+        <button type="button" role="tab" class="product-tab${ativa ? " is-active" : ""}"
+          data-aba="${aba.id}" aria-selected="${ativa}">
+          <span>${aba.titulo}</span>
+          <span class="product-tab__count">${total}</span>
+        </button>`;
+    })
+    .join("");
+
+  container.querySelectorAll(".product-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      abaAtiva = btn.dataset.aba;
+      if (termoBuscaAtual) {
+        limparBusca();
+      } else {
+        renderizarProdutos("");
+      }
+      renderizarAbas();
+    });
+  });
+}
+
 // RENDERIZAÇÃO DE PRODUTOS COM FILTRO DINÂMICO
 function renderizarProdutos(filtroTexto = "") {
   const gridDestaques = document.getElementById("grid-destaques");
@@ -410,12 +475,18 @@ function renderizarProdutos(filtroTexto = "") {
         });
       }
     } else {
-      const destaques = listaProdutos.filter((p) => p.emDestaque);
-      destaques.forEach((prod) => {
+      const aba =
+        abasProdutos.find((a) => a.id === abaAtiva) || abasProdutos[0];
+      listaProdutos.filter(aba.filtro).forEach((prod) => {
         gridDestaques.innerHTML += cardHTML(prod);
       });
     }
   }
+
+  // Durante a busca, as abas ficam esmaecidas (a busca procura em tudo)
+  document
+    .getElementById("abas-produtos")
+    ?.classList.toggle("is-searching", termoNorm !== "");
 
   // Renderiza no Catálogo Completo
   if (gridCatalogo) {

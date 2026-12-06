@@ -229,11 +229,6 @@
             <!-- CABEÇALHO ELEGANTE E MINIMALISTA DA VITRINE -->
             <div class="section-header">
               <span class="badge-tag">✨ SELEÇÃO EXCLUSIVA</span>
-              <h2>Produtos em Destaque</h2>
-              <p>
-                Fórmulas de alta performance para deixar cada cantinho perfumado
-                e acolhedor.
-              </p>
             </div>
 
             <!-- BARRA DE PESQUISA DE PRODUTOS -->
@@ -277,7 +272,15 @@
               ></div>
             </div>
 
-            <div class="products-grid" id="grid-destaques">
+            <!-- ABAS DE CATEGORIAS (geradas via JS a partir de abasProdutos) -->
+            <div
+              class="product-tabs"
+              id="abas-produtos"
+              role="tablist"
+              aria-label="Categorias de produtos"
+            ></div>
+
+            <div class="products-grid" id="grid-destaques" role="tabpanel">
               <!-- Gerado dinamicamente via JS -->
             </div>
 
@@ -415,6 +418,24 @@
               </ul>
 
               <div class="cart-footer">
+                <!-- INFORMAÇÕES DE ENTREGA -->
+                <div class="delivery-info" role="note">
+                  <div class="delivery-info__item">
+                    <span class="delivery-info__icon" aria-hidden="true">🛵</span>
+                    <div>
+                      <strong>Taxa de entrega: R$ 4,00</strong>
+                      <span>Valor fixo por pedido.</span>
+                    </div>
+                  </div>
+                  <div class="delivery-info__item">
+                    <span class="delivery-info__icon" aria-hidden="true">🕖</span>
+                    <div>
+                      <strong>Entregas das 19h às 21h</strong>
+                      <span>As entregas são realizadas apenas nesse horário.</span>
+                    </div>
+                  </div>
+                </div>
+
                 <div class="cart-total">
                   <span>Total:</span>
                   <strong id="cart-total-price">R$ 0,00</strong>
